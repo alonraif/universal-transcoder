@@ -1,0 +1,9 @@
+FROM python:3.11-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY worker/requirements.txt /app/worker/requirements.txt
+RUN pip install -r /app/worker/requirements.txt
+COPY worker /app/worker
+ENV PYTHONUNBUFFERED=1 PYTHONPATH=/app
+CMD ["rq","worker","-u","redis://redis:6379/0","media"]
+

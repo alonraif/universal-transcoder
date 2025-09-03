@@ -1,3 +1,43 @@
-node_modules/
+# Node
+web/node_modules/
+web/.next/
+web/.turbo/
+web/.vercel/
+web/.cache/
+web/.swc/
+
+# Python
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
 .env
+.env.*
+!.env.example
+
+# Editor/OS
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Docker/Compose
+infra/pgdata/
+*.pid
+
+# Media (don’t version large test files)
+media/
+Media/
+*.mp4
+*.mkv
+*.mov
+*.ts
+*.m2ts
+*.wav
+*.mp3
+
+# Builds / dist
+dist/
+build/
