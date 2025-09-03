@@ -51,5 +51,14 @@ services:
     depends_on: [ api ]
     ports: [ "3000:3000" ]
 
+  rtmp:
+    image: alfg/nginx-rtmp
+    container_name: rtmp
+    ports:
+      - "1935:1935"  
+      - "8081:80"     
+
+
+
 volumes:
   pgdata:
